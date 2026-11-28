@@ -82,7 +82,10 @@ var ACE_FORM_URL = 'https://script.google.com/macros/s/AKfycbz1Ec1Q_EeUGBbrDdVPz
     burger.setAttribute('aria-expanded', open ? 'true' : 'false');
     burger.textContent = open ? 'Close' : 'Menu';
   }
-  burger.addEventListener('click', function () { toggleMenu(!menu.classList.contains('open')); });
+  burger.addEventListener('click', function (e) { e.stopPropagation(); toggleMenu(!menu.classList.contains('open')); });
+  document.addEventListener('click', function (e) {
+    if (menu.classList.contains('open') && !menu.contains(e.target) && e.target !== burger) toggleMenu(false);
+  });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && menu.classList.contains('open')) { toggleMenu(false); burger.focus(); }
   });
