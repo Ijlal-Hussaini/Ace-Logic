@@ -399,6 +399,21 @@ input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--acc)
 .ft-bottom a{color:#B8B2A4;transition:color .2s}
 .ft-bottom a:hover{color:#fff}
 
+/* Floating Back-to-Top */
+.to-top{
+  position:fixed;right:24px;bottom:24px;z-index:40;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--rule);background:var(--panel);color:var(--ink);
+  display:grid;place-items:center;
+  box-shadow:0 12px 28px -10px var(--shadow);
+  opacity:0;pointer-events:none;transform:translateY(14px) scale(.92);
+  transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1),border-color .2s,color .2s,background .2s;
+}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{border-color:var(--acc);color:var(--acc);transform:translateY(-3px)}
+.to-top:active{transform:translateY(0)}
+.to-top svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
 /* ===== Animations ===== */
 @keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .hero-left>*,.route{opacity:0;animation:fadeUp .9s cubic-bezier(.22,1,.36,1) forwards}
@@ -489,6 +504,7 @@ input:focus,select:focus,textarea:focus{outline:0;border-bottom-color:var(--acc)
   .contact-grid{gap:48px}
   .offer-card{padding:26px 22px}
   .offer-head .btn{width:100%}
+  .to-top{right:16px;bottom:16px;width:42px;height:42px}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}

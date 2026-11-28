@@ -50,9 +50,10 @@ var ACE_FORM_URL = 'https://script.google.com/macros/s/AKfycbz1Ec1Q_EeUGBbrDdVPz
     setTimeout(function () { body.classList.remove('thm'); }, 500);
   });
 
-  /* Scroll: shadow + progress bar + active nav */
+  /* Scroll: shadow + progress bar + active nav + floating to-top */
   var nav = document.querySelector('.nav');
   var bar = document.getElementById('scrollBar');
+  var toTop = document.getElementById('toTop');
   var links = Array.prototype.slice.call(document.querySelectorAll('.nav-links a[href^="#"]'));
   var sections = links.map(function (a) {
     return { link: a, el: document.getElementById(a.getAttribute('href').slice(1)) };
@@ -65,6 +66,7 @@ var ACE_FORM_URL = 'https://script.google.com/macros/s/AKfycbz1Ec1Q_EeUGBbrDdVPz
     var total = document.documentElement.scrollHeight - window.innerHeight;
     if (nav) nav.classList.toggle('scrolled', scrollY > 12);
     if (bar) bar.style.width = (total > 0 ? Math.min(100, (scrollY / total) * 100) : 0).toFixed(1) + '%';
+    if (toTop) toTop.classList.toggle('show', scrollY > 360);
 
     var current = null;
     var mark = scrollY + 140;
@@ -73,6 +75,12 @@ var ACE_FORM_URL = 'https://script.google.com/macros/s/AKfycbz1Ec1Q_EeUGBbrDdVPz
   }
   window.addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
   onScroll();
+
+  if (toTop) {
+    toTop.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    });
+  }
 
   /* Mobile menu */
   var burger = document.getElementById('burger');
